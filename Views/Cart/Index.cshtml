@@ -1,0 +1,197 @@
+﻿@model List<HERWatchesProject.Models.CartItem>
+
+@{
+    ViewData["Title"] = "My Shopping Cart";
+
+    decimal grandTotal = Model.Sum(item => item.Total);
+}
+
+<div class="shopping-cart-page">
+
+    <div class="cart-container">
+
+        <!-- PAGE HEADING -->
+        <div class="cart-heading">
+            <p class="section-eyebrow">HER WATCHES COLLECTION</p>
+            <h1>My Shopping Bag</h1>
+            <p>Review your selected timepieces before checkout.</p>
+        </div>
+
+        <!-- MESSAGES -->
+        @if (TempData["CartSuccess"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["CartSuccess"]
+            </div>
+        }
+
+        @if (TempData["CartError"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["CartError"]
+            </div>
+        }
+
+        @if (Model.Count == 0)
+        {
+            <div class="cart-empty">
+
+                <div class="cart-empty-icon">HW</div>
+
+                <h2>Your Shopping Bag Is Empty</h2>
+
+                <p>
+                    You haven't added any watches to your bag yet.
+                    Discover something beautiful from our collection.
+                </p>
+
+                <a asp-controller="Shop"
+                   asp-action="Index"
+                   class="cart-primary-button">
+                    EXPLORE OUR COLLECTION
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="cart-layout">
+
+                <!-- CART PRODUCTS -->
+                <div class="cart-products">
+
+                    <div class="cart-products-heading">
+                        <h2>Your Selected Watches</h2>
+                        <span>@Model.Count ITEM(S)</span>
+                    </div>
+
+                    @foreach (var item in Model)
+                    {
+                        <div class="cart-product-item">
+
+                            <div class="cart-product-image">
+                                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                {
+                                    <img src="@item.ImageUrl"
+                                         alt="@item.ProductName" />
+                                }
+                            </div>
+
+                            <div class="cart-product-information">
+
+                                <h3>@item.ProductName</h3>
+
+                                <p class="cart-unit-price">
+                                    Rs. @item.Price.ToString("N0")
+                                </p>
+
+                                <form asp-controller="Cart"
+                                      asp-action="Update"
+                                      method="post"
+                                      class="cart-update-form">
+
+                                    <input type="hidden"
+                                           name="productId"
+                                           value="@item.ProductId" />
+
+                                    <label for="quantity-@item.ProductId">
+                                        Quantity
+                                    </label>
+
+                                    <input type="number"
+                                           id="quantity-@item.ProductId"
+                                           name="quantity"
+                                           value="@item.Quantity"
+                                           min="1"
+                                           required />
+
+                                    <button type="submit"
+                                            class="cart-update-button">
+                                        UPDATE
+                                    </button>
+
+                                </form>
+
+                                <form asp-controller="Cart"
+                                      asp-action="Remove"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="productId"
+                                           value="@item.ProductId" />
+
+                                    <button type="submit"
+                                            class="cart-remove-button">
+                                        REMOVE ITEM
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                            <div class="cart-product-total">
+                                <span>ITEM TOTAL</span>
+
+                                <strong>
+                                    Rs. @item.Total.ToString("N0")
+                                </strong>
+                            </div>
+
+                        </div>
+                    }
+
+                    <a asp-controller="Shop"
+                       asp-action="Index"
+                       class="cart-continue-link">
+                        ← CONTINUE SHOPPING
+                    </a>
+
+                </div>
+
+                <!-- ORDER SUMMARY -->
+                <div class="cart-summary">
+
+                    <h2>Order Summary</h2>
+
+                    <div class="cart-summary-row">
+                        <span>Total Items</span>
+                        <strong>@Model.Sum(item => item.Quantity)</strong>
+                    </div>
+
+                    <div class="cart-summary-row">
+                        <span>Subtotal</span>
+
+                        <strong>
+                            Rs. @grandTotal.ToString("N0")
+                        </strong>
+                    </div>
+
+                    <div class="cart-summary-divider"></div>
+
+                    <div class="cart-grand-total">
+                        <span>Grand Total</span>
+
+                        <strong>
+                            Rs. @grandTotal.ToString("N0")
+                        </strong>
+                    </div>
+
+                    <p class="cart-summary-note">
+                        Final delivery charges, if applicable,
+                        will be confirmed during checkout.
+                    </p>
+
+                    <a asp-controller="Checkout"
+                       asp-action="Index"
+                       class="cart-checkout-button">
+                        PROCEED TO CHECKOUT
+                    </a>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

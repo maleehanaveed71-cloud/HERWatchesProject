@@ -1,0 +1,163 @@
+﻿
+@model HERWatchesProject.Models.Order
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="order-details-page container py-5">
+
+    <div class="order-details-heading">
+        <p class="order-details-subtitle">HER WATCHES</p>
+        <h1>Order Details</h1>
+        <p>Review your purchase and shipping information.</p>
+    </div>
+
+    <div class="order-details-card">
+
+        <!-- Order Header -->
+        <div class="order-details-header">
+
+            <div>
+                <span class="order-small-label">YOUR ORDER NUMBER</span>
+                <h2 style="color: #b99a55; letter-spacing: 1px;">
+                    @Model.OrderNumber
+                </h2>
+            </div>
+
+            <span class="order-details-status">
+                @Model.Status
+            </span>
+
+        </div>
+
+        <div class="order-details-divider"></div>
+
+        <!-- Order Information -->
+        <h3>Order Information</h3>
+
+        <div class="order-details-grid">
+
+            <div class="order-detail-box">
+                <span>Order Date</span>
+                <strong>
+                    @Model.OrderDate.ToLocalTime().ToString("dd MMM yyyy")
+                </strong>
+            </div>
+
+            <div class="order-detail-box">
+                <span>Total Amount</span>
+                <strong class="order-detail-total">
+                    Rs. @Model.TotalAmount.ToString("N2")
+                </strong>
+            </div>
+
+            <div class="order-detail-box">
+                <span>Payment Method</span>
+                <strong>@Model.PaymentMethod</strong>
+            </div>
+
+            <div class="order-detail-box">
+                <span>Payment Status</span>
+                <strong>@Model.PaymentStatus</strong>
+            </div>
+
+        </div>
+
+        <div class="order-details-divider"></div>
+
+        <!-- Shipping Information -->
+        <h3>Shipping Information</h3>
+
+        <div class="order-shipping-box">
+
+            <div>
+                <span>Full Name</span>
+                <strong>@Model.ShippingFullName</strong>
+            </div>
+
+            <div>
+                <span>Phone Number</span>
+                <strong>@Model.ShippingPhone</strong>
+            </div>
+
+            <div>
+                <span>Address</span>
+                <strong>@Model.ShippingAddress</strong>
+            </div>
+
+            <div>
+                <span>City</span>
+                <strong>@Model.ShippingCity</strong>
+            </div>
+
+            <div>
+                <span>Postal Code</span>
+                <strong>@Model.PostalCode</strong>
+            </div>
+
+        </div>
+
+        <div class="order-details-divider"></div>
+
+        <!-- Purchased Products -->
+        <h3>Purchased Products</h3>
+
+        <div class="table-responsive">
+
+            <table class="table order-products-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+                            <td class="order-product-name">
+                                @item.ProductName
+                            </td>
+
+                            <td>
+                                Rs. @item.UnitPrice.ToString("N2")
+                            </td>
+
+                            <td>
+                                @item.Quantity
+                            </td>
+
+                            <td class="order-product-subtotal">
+                                Rs. @item.Subtotal.ToString("N2")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="order-details-total-row">
+            <span>Order Total</span>
+            <strong>Rs. @Model.TotalAmount.ToString("N2")</strong>
+        </div>
+
+        <div class="order-details-footer">
+
+            <a asp-controller="MyOrders"
+               asp-action="Index"
+               class="btn order-back-btn">
+                Back to My Orders
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

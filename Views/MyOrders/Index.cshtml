@@ -1,0 +1,101 @@
+﻿
+@model IEnumerable<HERWatchesProject.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="my-orders-page container py-5">
+
+    <div class="orders-heading">
+        <p class="orders-subtitle">HER WATCHES</p>
+        <h1>My Orders</h1>
+        <p>Keep track of your purchases and order history.</p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="orders-empty-state">
+            <div class="orders-empty-icon">⌚</div>
+
+            <h3>No Orders Yet</h3>
+
+            <p>
+                You haven't placed any orders yet.
+                Explore our collection and find something special.
+            </p>
+
+            <a asp-controller="Shop"
+               asp-action="Index"
+               class="btn orders-shop-btn">
+                Start Shopping
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="orders-table-container">
+
+            <div class="orders-table-heading">
+                <h3>Your Order History</h3>
+                <span>@Model.Count() Orders</span>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table orders-table align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>Order Number</th>
+                            <th>Order Date</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var order in Model)
+                        {
+                            <tr>
+                                <td class="order-number">
+                                    <strong style="color: #b99a55;">
+                                        @order.OrderNumber
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    @order.OrderDate.ToLocalTime().ToString("dd MMM yyyy")
+                                </td>
+
+                                <td class="order-amount">
+                                    Rs. @order.TotalAmount.ToString("N2")
+                                </td>
+
+                                <td>
+                                    <span class="order-status-badge">
+                                        @order.Status
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a asp-controller="MyOrders"
+                                       asp-action="Details"
+                                       asp-route-id="@order.Id"
+                                       class="btn orders-details-btn">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    }
+
+</div>

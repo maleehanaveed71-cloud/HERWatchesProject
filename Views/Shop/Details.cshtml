@@ -1,0 +1,299 @@
+﻿@model HERWatchesProject.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+    var reviews = ViewBag.Reviews as IEnumerable<HERWatchesProject.Models.ProductReview>
+        ?? Enumerable.Empty<HERWatchesProject.Models.ProductReview>();
+}
+
+<div class="product-details-page">
+
+    <div class="product-details-container">
+
+        <!-- PRODUCT IMAGE -->
+        <div class="product-details-image">
+            <img src="@Model.ImageUrl"
+                 alt="@Model.Name" />
+        </div>
+
+        <!-- PRODUCT INFORMATION -->
+        <div class="product-details-info">
+
+            <p class="product-details-category">
+                @Model.Category?.Name
+            </p>
+
+            <p class="product-details-eyebrow">
+                THE HER WATCHES COLLECTION
+            </p>
+
+            <h1>@Model.Name</h1>
+
+            <h2 class="product-details-price">
+                Rs. @Model.Price.ToString("N0")
+            </h2>
+
+            <div class="product-details-divider"></div>
+
+            <p class="product-details-description">
+                @Model.Description
+            </p>
+
+            <!-- STOCK STATUS -->
+            @if (Model.StockQuantity > 0)
+            {
+                <p class="product-stock-available">
+                    <span></span>
+                    In Stock — @Model.StockQuantity available
+                </p>
+            }
+            else
+            {
+                <p class="product-stock-unavailable">
+                    Out of Stock
+                </p>
+            }
+
+            <!-- CART MESSAGES -->
+            @if (TempData["CartError"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["CartError"]
+                </div>
+            }
+
+            @if (TempData["CartSuccess"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["CartSuccess"]
+                </div>
+            }
+
+            <!-- ADD TO CART -->
+            @if (Model.StockQuantity > 0)
+            {
+                <form asp-controller="Cart"
+                      asp-action="Add"
+                      method="post"
+                      class="product-add-form">
+
+                    <input type="hidden"
+                           name="productId"
+                           value="@Model.Id" />
+
+                    <div class="product-quantity">
+
+                        <label for="quantity">
+                            SELECT QUANTITY
+                        </label>
+
+                        <input type="number"
+                               id="quantity"
+                               name="quantity"
+                               value="1"
+                               min="1"
+                               max="@Model.StockQuantity"
+                               required />
+                    </div>
+
+                    <button type="submit"
+                            class="product-add-button">
+                        ADD TO SHOPPING BAG
+                    </button>
+
+                </form>
+            }
+            else
+            {
+                <button class="product-add-button"
+                        disabled>
+                    CURRENTLY UNAVAILABLE
+                </button>
+            }
+
+            <a asp-controller="Shop"
+               asp-action="Index"
+               class="product-continue-link">
+                ← CONTINUE SHOPPING
+            </a>
+
+            <div class="product-details-note">
+                <p>TIMELESS STYLE, EVERY DAY</p>
+                <span>Discover elegance in every moment.</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CUSTOMER REVIEWS -->
+    <div class="container my-5">
+
+        <div class="text-center mb-4">
+            <p class="product-details-eyebrow">CUSTOMER EXPERIENCES</p>
+            <h2>Reviews & Ratings</h2>
+            <p>Discover what our customers think about this watch.</p>
+        </div>
+
+        <!-- REVIEW MESSAGES -->
+        @if (TempData["ReviewError"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["ReviewError"]
+            </div>
+        }
+
+        @if (TempData["ReviewSuccess"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["ReviewSuccess"]
+            </div>
+        }
+
+        <!-- DISPLAY APPROVED REVIEWS -->
+        @if (reviews.Any())
+        {
+            foreach (var review in reviews)
+            {
+                <div class="card p-4 mb-3 shadow-sm">
+
+                    <div class="d-flex justify-content-between flex-wrap">
+
+                        <h5>
+                            @(string.IsNullOrWhiteSpace(review.User?.FullName)
+                                ? "HER WATCHES Customer"
+                                : review.User.FullName)
+                        </h5>
+
+                        <small class="text-muted">
+                            @review.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")
+                        </small>
+
+                    </div>
+
+                    <p class="text-warning mb-2">
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            if (i <= review.Rating)
+                            {
+                                <span>★</span>
+                            }
+                            else
+                            {
+                                <span>☆</span>
+                            }
+                        }
+                    </p>
+
+                    <p class="mb-0">
+                        @review.Comment
+                    </p>
+
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-center text-muted">
+                No approved reviews yet. Be the first to share your experience!
+            </p>
+        }
+
+        <hr class="my-5" />
+
+        <!-- CUSTOMER REVIEW FORM -->
+        <div class="mx-auto" style="max-width: 650px;">
+
+            <h3 class="text-center mb-4">Share Your Experience</h3>
+
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                if (ViewBag.UserCanReview == true && ViewBag.HasReviewed == false)
+                {
+                    <form asp-controller="Review"
+                          asp-action="AddReview"
+                          method="post">
+
+                        <input type="hidden"
+                               name="productId"
+                               value="@Model.Id" />
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Your Rating
+                            </label>
+
+                            <select name="rating"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">Select your rating</option>
+                                <option value="5">★★★★★ - Excellent</option>
+                                <option value="4">★★★★☆ - Very Good</option>
+                                <option value="3">★★★☆☆ - Good</option>
+                                <option value="2">★★☆☆☆ - Fair</option>
+                                <option value="1">★☆☆☆☆ - Poor</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Your Review
+                            </label>
+
+                            <textarea name="comment"
+                                      class="form-control"
+                                      rows="4"
+                                      minlength="5"
+                                      maxlength="1000"
+                                      placeholder="Write about your experience with this product..."
+                                      required></textarea>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-dark w-100">
+                            SUBMIT REVIEW
+                        </button>
+
+                        <p class="text-muted small mt-2 text-center">
+                            Your review will appear after admin approval.
+                        </p>
+
+                    </form>
+                }
+                else if (ViewBag.HasReviewed == true)
+                {
+                    <div class="alert alert-info text-center">
+                        You have already submitted a review for this product.
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-secondary text-center">
+                        You can submit a review after your order has been marked as Delivered.
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center">
+                    <p>Please log in to submit a product review.</p>
+
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-dark">
+                        LOGIN TO REVIEW
+                    </a>
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

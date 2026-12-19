@@ -1,0 +1,111 @@
+﻿
+@model HERWatchesProject.Models.Order
+
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="confirmation-page container py-5">
+
+    <div class="confirmation-card">
+
+        <!-- Success Message -->
+        <div class="confirmation-success-icon">
+            ✓
+        </div>
+
+        <p class="confirmation-label">HER WATCHES</p>
+
+        <h1>Thank You for Your Order!</h1>
+
+        <p class="confirmation-message">
+            Your order has been successfully placed.
+            We appreciate you choosing HER WATCHES.
+        </p>
+
+        <div class="confirmation-divider"></div>
+
+        <!-- Order Details -->
+        <h3>Order Summary</h3>
+
+        <div class="confirmation-info-grid">
+
+            <div class="confirmation-info confirmation-order-number">
+                <span>Your Unique Order Number</span>
+                <strong style="color: #b99a55; font-size: 18px; letter-spacing: 1px;">
+                    @Model.OrderNumber
+                </strong>
+            </div>
+
+            <div class="confirmation-info">
+                <span>Order Date</span>
+                <strong>@Model.OrderDate.ToLocalTime().ToString("dd MMM yyyy")</strong>
+            </div>
+
+            <div class="confirmation-info">
+                <span>Order Status</span>
+                <strong class="order-status">@Model.Status</strong>
+            </div>
+
+            <div class="confirmation-info">
+                <span>Total Amount</span>
+                <strong class="confirmation-total">
+                    Rs. @Model.TotalAmount.ToString("N2")
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="confirmation-divider"></div>
+
+        <!-- Shipping Information -->
+        <h3>Shipping Information</h3>
+
+        <div class="shipping-details">
+            <strong>@Model.ShippingFullName</strong>
+            <p>@Model.ShippingPhone</p>
+            <p>@Model.ShippingAddress</p>
+            <p>@Model.ShippingCity - @Model.PostalCode</p>
+        </div>
+
+        <div class="confirmation-divider"></div>
+
+        <!-- Purchased Products -->
+        <h3>Purchased Products</h3>
+
+        <div class="confirmation-products">
+
+            @foreach (var item in Model.OrderItems)
+            {
+                <div class="confirmation-product-row">
+
+                    <div>
+                        <strong>@item.ProductName</strong>
+                        <span>Quantity: @item.Quantity</span>
+                    </div>
+
+                    <strong>
+                        Rs. @item.Subtotal.ToString("N2")
+                    </strong>
+
+                </div>
+            }
+
+        </div>
+
+        <div class="confirmation-divider"></div>
+
+        <p class="confirmation-closing">
+            Thank you for being a part of HER WATCHES.
+            We hope you love your purchase!
+        </p>
+
+        <a asp-controller="Shop"
+           asp-action="Index"
+           class="btn confirmation-shop-btn">
+            Continue Shopping
+        </a>
+
+    </div>
+
+</div>

@@ -1,0 +1,214 @@
+﻿@model IEnumerable<HERWatchesProject.Models.Product>
+
+@{
+    ViewData["Title"] = "Shop Watches";
+}
+
+<div class="shop-page">
+
+    <!-- PAGE HEADING -->
+    <section class="shop-heading">
+        <p class="section-eyebrow">THE HER WATCHES COLLECTION</p>
+
+        <h1>Discover Our Collection</h1>
+
+        <p>
+            Timeless watches designed to bring elegance
+            to every moment.
+        </p>
+    </section>
+
+    <!-- SEARCH AND FILTERS -->
+    <section class="shop-filter-section">
+
+        <form method="get"
+              asp-controller="Shop"
+              asp-action="Index"
+              class="shop-filter-form">
+
+            <div class="filter-search">
+                <label for="search">Search Watches</label>
+
+                <input type="text"
+                       id="search"
+                       name="search"
+                       value="@ViewBag.Search"
+                       class="form-control"
+                       placeholder="Search by watch name..." />
+            </div>
+
+            <div class="filter-category">
+                <label for="categoryId">Select Category</label>
+
+                <select id="categoryId"
+                        name="categoryId"
+                        class="form-select">
+
+                    <option value="">All Categories</option>
+
+                    @foreach (var category in ViewBag.Categories)
+                    {
+                        if (ViewBag.SelectedCategory == category.Id)
+                        {
+                            <option value="@category.Id" selected>
+                                @category.Name
+                            </option>
+                        }
+                        else
+                        {
+                            <option value="@category.Id">
+                                @category.Name
+                            </option>
+                        }
+                    }
+
+                </select>
+            </div>
+
+            <!-- PRICE SORTING -->
+            <div class="filter-category">
+                <label for="sortOrder">Sort By Price</label>
+
+                <select id="sortOrder"
+                        name="sortOrder"
+                        class="form-select">
+
+                    <option value="">Default Order</option>
+
+                    <option value="priceLow"
+                            selected="@(ViewBag.SortOrder == "priceLow")">
+                        Price: Low to High
+                    </option>
+
+                    <option value="priceHigh"
+                            selected="@(ViewBag.SortOrder == "priceHigh")">
+                        Price: High to Low
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- AVAILABILITY FILTER -->
+            <div class="filter-category">
+                <label for="availability">Availability</label>
+
+                <select id="availability"
+                        name="availability"
+                        class="form-select">
+
+                    <option value="">All Watches</option>
+
+                    <option value="InStock"
+                            selected="@(ViewBag.Availability == "InStock")">
+                        In Stock
+                    </option>
+
+                    <option value="OutOfStock"
+                            selected="@(ViewBag.Availability == "OutOfStock")">
+                        Out of Stock
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="filter-buttons">
+
+                <button type="submit" class="shop-search-button">
+                    APPLY FILTERS
+                </button>
+
+                <a asp-controller="Shop"
+                   asp-action="Index"
+                   class="shop-reset-button">
+                    RESET
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- PRODUCT COLLECTION -->
+    <section class="shop-products-section">
+
+        <div class="shop-products-heading">
+            <div>
+                <p class="section-eyebrow">TIMELESS STYLE</p>
+                <h2>Our Timepieces</h2>
+            </div>
+
+            <span class="product-count">
+                @Model.Count() PRODUCTS
+            </span>
+        </div>
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="shop-empty">
+
+                <h3>No Watches Found</h3>
+
+                <p>
+                    We couldn't find any watches matching your filters.
+                    Try changing your search or filters.
+                </p>
+
+                <a asp-controller="Shop"
+                   asp-action="Index"
+                   class="shop-search-button">
+                    VIEW ALL WATCHES
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="shop-product-grid">
+
+                @foreach (var product in Model)
+                {
+                    <div class="shop-product-card">
+
+                        <a asp-controller="Shop"
+                           asp-action="Details"
+                           asp-route-id="@product.Id"
+                           class="shop-product-image-link">
+
+                            <img src="@product.ImageUrl"
+                                 alt="@product.Name"
+                                 class="shop-product-image" />
+
+                        </a>
+
+                        <div class="shop-product-info">
+
+                            <p class="shop-product-category">
+                                @product.Category?.Name
+                            </p>
+
+                            <h3>@product.Name</h3>
+
+                            <p class="shop-product-price">
+                                Rs. @product.Price.ToString("N0")
+                            </p>
+
+                            <a asp-controller="Shop"
+                               asp-action="Details"
+                               asp-route-id="@product.Id"
+                               class="shop-details-button">
+                                VIEW DETAILS
+                            </a>
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </section>
+
+</div>

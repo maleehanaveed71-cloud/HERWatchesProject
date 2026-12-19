@@ -1,0 +1,127 @@
+﻿@model IEnumerable<HERWatchesProject.Models.Category>
+
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<div class="container py-5 admin-categories-page">
+
+    <div class="admin-products-heading mb-4">
+        <div>
+            <span class="admin-eyebrow">HER WATCHES ADMINISTRATION</span>
+            <h1>Manage Categories</h1>
+            <p>Organize and manage your watch collections.</p>
+        </div>
+
+        <a asp-action="Create" class="btn admin-add-btn">
+            + Add New Category
+        </a>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="admin-products-summary mb-4">
+        <span>Total Categories</span>
+        <strong>@Model.Count()</strong>
+    </div>
+
+    <div class="admin-products-table-wrapper">
+
+        <div class="table-responsive">
+
+            <table class="table admin-products-table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Category Name</th>
+                        <th>Description</th>
+                        <th>Products</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Any())
+                    {
+                        @foreach (var category in Model)
+                        {
+                            <tr>
+
+                                <td class="product-id">
+                                    #@category.Id
+                                </td>
+
+                                <td>
+                                    <strong class="category-name">
+                                        @category.Name
+                                    </strong>
+                                </td>
+
+                                <td class="category-description">
+                                    @(string.IsNullOrWhiteSpace(category.Description)
+                                        ? "No description provided"
+                                        : category.Description)
+                                </td>
+
+                                <td>
+                                    <span class="category-product-count">
+                                        @category.Products.Count
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="admin-product-actions">
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@category.Id"
+                                           class="btn product-edit-btn">
+                                            Edit
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@category.Id"
+                                           class="btn product-delete-btn">
+                                            Delete
+                                        </a>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <h5>No categories found</h5>
+                                <p>Create your first product category.</p>
+
+                                <a asp-action="Create" class="btn admin-add-btn">
+                                    Add New Category
+                                </a>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Dashboard"
+       class="btn admin-back-btn mt-4">
+        ← Back to Dashboard
+    </a>
+
+</div>

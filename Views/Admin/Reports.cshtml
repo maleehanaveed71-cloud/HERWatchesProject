@@ -1,0 +1,443 @@
+﻿@{
+    ViewData["Title"] = "Sales Reports";
+    var productSales = ViewBag.ProductSales;
+}
+
+<style>
+    /* MAIN REPORTS PAGE */
+    .her-reports-page {
+        padding: 35px;
+        min-height: 100vh;
+        background: #f5f1e8;
+        color: #183c32;
+        font-family: Arial, sans-serif;
+    }
+
+    .her-reports-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 35px;
+        flex-wrap: wrap;
+    }
+
+        .her-reports-header h1 {
+            color: #173c32;
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .her-reports-header p {
+            color: #77766e;
+            margin: 0;
+            font-size: 14px;
+        }
+
+    .her-reports-eyebrow {
+        display: block;
+        color: #a88945;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+    }
+
+    .her-report-back {
+        background: #173c32;
+        color: #e4c77e;
+        border: 1px solid #c3a45e;
+        padding: 12px 22px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .her-report-back:hover {
+            background: #c3a45e;
+            color: #173c32;
+        }
+
+    /* SECTION HEADINGS */
+    .her-report-section {
+        margin-bottom: 35px;
+    }
+
+    .her-report-section-title {
+        color: #173c32;
+        font-family: Georgia, serif;
+        font-size: 23px;
+        font-weight: 600;
+        margin-bottom: 18px;
+    }
+
+    .her-report-section-subtitle {
+        color: #858078;
+        font-size: 13px;
+        margin-top: -10px;
+        margin-bottom: 20px;
+    }
+
+    /* SUMMARY CARDS */
+    .her-report-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .her-report-card {
+        background: #173c32;
+        border: 1px solid #c3a45e;
+        border-radius: 9px;
+        padding: 23px;
+        min-height: 150px;
+        box-shadow: 0 5px 15px rgba(23, 60, 50, 0.08);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .her-report-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 20px rgba(23, 60, 50, 0.15);
+        }
+
+    .her-report-card-label {
+        color: #e8dfcb;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+    }
+
+    .her-report-card-value {
+        color: #dfc17a;
+        font-family: Georgia, serif;
+        font-size: 27px;
+        font-weight: bold;
+        overflow-wrap: anywhere;
+    }
+
+    .her-report-card-note {
+        color: #c2c5b9;
+        font-size: 12px;
+        margin-top: 10px;
+    }
+
+    /* ORDER STATUS */
+    .her-report-status-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .her-report-status {
+        background: #fffdf8;
+        border-left: 4px solid #b99a57;
+        border-radius: 6px;
+        padding: 19px 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+        .her-report-status span {
+            color: #65645d;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .her-report-status strong {
+            color: #173c32;
+            font-family: Georgia, serif;
+            font-size: 24px;
+        }
+
+    /* PRODUCT SALES TABLE */
+    .her-report-table-wrapper {
+        background: #fffdf8;
+        border: 1px solid #e4dccb;
+        border-radius: 9px;
+        overflow-x: auto;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    }
+
+    .her-report-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+        min-width: 500px;
+    }
+
+        .her-report-table thead {
+            background: #173c32;
+        }
+
+        .her-report-table th {
+            color: #dfc17a;
+            padding: 17px 22px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            border: none;
+        }
+
+        .her-report-table td {
+            padding: 17px 22px;
+            color: #44483f;
+            font-size: 14px;
+            border-bottom: 1px solid #eee8dc;
+        }
+
+        .her-report-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .her-report-table tbody tr:hover {
+            background: #f6f0e3;
+        }
+
+        .her-report-table td:first-child {
+            color: #173c32;
+            font-weight: 600;
+        }
+
+        .her-report-table td:last-child {
+            color: #a88945;
+            font-weight: bold;
+        }
+
+    .her-report-empty {
+        text-align: center !important;
+        padding: 30px !important;
+        color: #858078 !important;
+    }
+
+    /* FOOTER */
+    .her-reports-footer {
+        text-align: center;
+        color: #888477;
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin-top: 45px;
+        padding: 20px;
+        border-top: 1px solid #ded5c4;
+    }
+
+        .her-reports-footer span {
+            color: #b99a57;
+        }
+
+    /* RESPONSIVE DESIGN */
+    @@media (max-width: 1100px) {
+        .her-report-summary {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .her-reports-page {
+            padding: 20px 14px;
+        }
+
+        .her-reports-header h1 {
+            font-size: 26px;
+        }
+
+        .her-report-status-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .her-report-summary,
+        .her-report-status-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .her-report-card {
+            min-height: 125px;
+        }
+    }
+</style>
+
+<div class="her-reports-page">
+
+    <!-- HEADER -->
+    <div class="her-reports-header">
+
+        <div>
+            <span class="her-reports-eyebrow">HER WATCHES / ANALYTICS</span>
+            <h1>Sales Reports</h1>
+            <p>Monitor your boutique's sales and business performance.</p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Dashboard"
+           class="her-report-back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <!-- SALES SUMMARY -->
+    <section class="her-report-section">
+
+        <h2 class="her-report-section-title">Business Performance</h2>
+        <p class="her-report-section-subtitle">
+            An overview of your store's sales and payment information.
+        </p>
+
+        <div class="her-report-summary">
+
+            <div class="her-report-card">
+                <div class="her-report-card-label">Total Sales</div>
+                <div class="her-report-card-value">
+                    Rs. @(((decimal)ViewBag.TotalSales).ToString("N2"))
+                </div>
+                <div class="her-report-card-note">
+                    Non-cancelled order value
+                </div>
+            </div>
+
+            <div class="her-report-card">
+                <div class="her-report-card-label">Total Orders</div>
+                <div class="her-report-card-value">
+                    @ViewBag.TotalOrders
+                </div>
+                <div class="her-report-card-note">
+                    Valid orders
+                </div>
+            </div>
+
+            <div class="her-report-card">
+                <div class="her-report-card-label">Paid Orders</div>
+                <div class="her-report-card-value">
+                    @ViewBag.PaidOrders
+                </div>
+                <div class="her-report-card-note">
+                    Payments received
+                </div>
+            </div>
+
+            <div class="her-report-card">
+                <div class="her-report-card-label">Unpaid Orders</div>
+                <div class="her-report-card-value">
+                    @ViewBag.UnpaidOrders
+                </div>
+                <div class="her-report-card-note">
+                    Payments pending
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ORDER STATUS REPORT -->
+    <section class="her-report-section">
+
+        <h2 class="her-report-section-title">Order Status Report</h2>
+        <p class="her-report-section-subtitle">
+            Track the current status of customer orders.
+        </p>
+
+        <div class="her-report-status-grid">
+
+            <div class="her-report-status">
+                <span>Pending Orders</span>
+                <strong>@ViewBag.PendingOrders</strong>
+            </div>
+
+            <div class="her-report-status">
+                <span>Confirmed Orders</span>
+                <strong>@ViewBag.ConfirmedOrders</strong>
+            </div>
+
+            <div class="her-report-status">
+                <span>Processing Orders</span>
+                <strong>@ViewBag.ProcessingOrders</strong>
+            </div>
+
+            <div class="her-report-status">
+                <span>Shipped Orders</span>
+                <strong>@ViewBag.ShippedOrders</strong>
+            </div>
+
+            <div class="her-report-status">
+                <span>Delivered Orders</span>
+                <strong>@ViewBag.DeliveredOrders</strong>
+            </div>
+
+            <div class="her-report-status">
+                <span>Cancelled Orders</span>
+                <strong>@ViewBag.CancelledOrders</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUCT SALES -->
+    <section class="her-report-section">
+
+        <h2 class="her-report-section-title">Product-wise Sales</h2>
+        <p class="her-report-section-subtitle">
+            View how many units of each product have been sold.
+        </p>
+
+        <div class="her-report-table-wrapper">
+
+            <table class="her-report-table">
+
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Quantity Sold</th>
+                        <th>Total Sales</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (productSales != null && productSales.Count > 0)
+                    {
+                        foreach (var product in productSales)
+                        {
+                            <tr>
+                                <td>@product.ProductName</td>
+                                <td>@product.QuantitySold</td>
+                                <td>
+                                    Rs. @(((decimal)product.TotalSales).ToString("N2"))
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" class="her-report-empty">
+                                No product sales available yet.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer class="her-reports-footer">
+        HER WATCHES <span>•</span> TIMELESS STYLE, EVERY DAY
+    </footer>
+
+</div>

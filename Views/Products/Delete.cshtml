@@ -1,0 +1,96 @@
+﻿@model HERWatchesProject.Models.Product
+
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<div class="container py-5 product-delete-page">
+
+    <div class="product-delete-heading mb-4">
+        <span class="admin-eyebrow">HER WATCHES ADMINISTRATION</span>
+        <h1>Delete Watch</h1>
+        <p>Review the product details before confirming deletion.</p>
+    </div>
+
+    <div class="product-delete-card">
+
+        <div class="delete-warning">
+            <span class="delete-warning-icon">!</span>
+            <div>
+                <strong>Are you sure you want to delete this product?</strong>
+                <p>This action cannot be undone.</p>
+            </div>
+        </div>
+
+        <div class="delete-product-details">
+
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl"
+                     alt="@Model.Name"
+                     class="delete-product-image" />
+            }
+            else
+            {
+                <div class="delete-product-no-image">
+                    No Image
+                </div>
+            }
+
+            <div class="delete-product-information">
+
+                <span class="admin-eyebrow">PRODUCT DETAILS</span>
+
+                <h2>@Model.Name</h2>
+
+                <p class="delete-product-description">
+                    @Model.Description
+                </p>
+
+                <div class="delete-product-meta">
+                    <div>
+                        <span>Category</span>
+                        <strong>@Model.Category?.Name</strong>
+                    </div>
+
+                    <div>
+                        <span>Price</span>
+                        <strong>Rs. @Model.Price.ToString("N2")</strong>
+                    </div>
+
+                    <div>
+                        <span>Stock</span>
+                        <strong>@Model.StockQuantity</strong>
+                    </div>
+
+                    <div>
+                        <span>Product ID</span>
+                        <strong>#@Model.Id</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <form asp-action="Delete" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="product-delete-actions">
+
+                <button type="submit" class="btn confirm-delete-btn">
+                    Yes, Delete Product
+                </button>
+
+                <a asp-action="Index" class="btn cancel-delete-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

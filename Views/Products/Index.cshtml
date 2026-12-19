@@ -1,0 +1,148 @@
+﻿@model IEnumerable<HERWatchesProject.Models.Product>
+
+@{
+    ViewData["Title"] = "Manage Products";
+}
+
+<div class="container py-5 admin-products-page">
+
+    <div class="admin-products-heading mb-4">
+        <div>
+            <span class="admin-eyebrow">HER WATCHES ADMINISTRATION</span>
+            <h1>Manage Products</h1>
+            <p>View, update and manage your watch collection.</p>
+        </div>
+
+        <a asp-action="Create" class="btn admin-add-btn">
+            + Add New Product
+        </a>
+    </div>
+
+    <div class="admin-products-summary mb-4">
+        <div>
+            <span>Total Products</span>
+            <strong>@Model.Count()</strong>
+        </div>
+    </div>
+
+    <div class="admin-products-table-wrapper">
+
+        <div class="table-responsive">
+            <table class="table admin-products-table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Featured</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var product in Model)
+                        {
+                            <tr>
+                                <td class="product-id">
+                                    #@product.Id
+                                </td>
+
+                                <td>
+                                    <div class="admin-product-info">
+
+                                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                                        {
+                                            <img src="@product.ImageUrl"
+                                                 alt="@product.Name"
+                                                 class="admin-product-image" />
+                                        }
+                                        else
+                                        {
+                                            <div class="admin-product-no-image">
+                                                No Image
+                                            </div>
+                                        }
+
+                                        <strong>@product.Name</strong>
+
+                                    </div>
+                                </td>
+
+                                <td>
+                                    @product.Category?.Name
+                                </td>
+
+                                <td class="product-price">
+                                    Rs. @product.Price.ToString("N2")
+                                </td>
+
+                                <td>
+                                    @product.StockQuantity
+                                </td>
+
+                                <td>
+                                    @if (product.IsFeatured)
+                                    {
+                                        <span class="product-status featured">
+                                            Featured
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="product-status regular">
+                                            Standard
+                                        </span>
+                                    }
+                                </td>
+
+                                <td>
+                                    <div class="admin-product-actions">
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@product.Id"
+                                           class="btn product-edit-btn">
+                                            Edit
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@product.Id"
+                                           class="btn product-delete-btn">
+                                            Delete
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-5">
+                                <h5>No products found</h5>
+                                <p>Add your first watch to the collection.</p>
+                                <a asp-action="Create" class="btn admin-add-btn">
+                                    Add New Product
+                                </a>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <a asp-controller="Admin"
+       asp-action="Dashboard"
+       class="btn admin-back-btn mt-4">
+        ← Back to Dashboard
+    </a>
+
+</div>

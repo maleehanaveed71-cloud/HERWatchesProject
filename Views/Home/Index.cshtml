@@ -1,0 +1,150 @@
+﻿@model IEnumerable<HERWatchesProject.Models.Product>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- HERO SECTION -->
+<section class="home-hero">
+    <div class="hero-content">
+        <p class="hero-eyebrow">THE ART OF TIMELESS STYLE</p>
+
+        <h1>Every Moment<br />Deserves Elegance.</h1>
+
+        <p class="hero-description">
+            Discover thoughtfully selected timepieces that bring
+            sophistication and timeless beauty to every occasion.
+        </p>
+
+        <a asp-controller="Shop"
+           asp-action="Index"
+           class="hero-button">
+            EXPLORE THE COLLECTION
+        </a>
+
+        <p class="hero-tagline">
+            HER WATCHES — TIMELESS STYLE, EVERY DAY
+        </p>
+    </div>
+
+    <div class="hero-decoration">
+        <div class="hero-circle">
+            <span>HW</span>
+            <small>TIMELESS ELEGANCE</small>
+        </div>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="home-intro">
+    <p class="section-eyebrow">DISCOVER HER WATCHES</p>
+
+    <h2>Elegance in Every Second</h2>
+
+    <p>
+        From everyday essentials to statement pieces,
+        find a timepiece that reflects your personal style.
+    </p>
+
+    <a asp-controller="Shop"
+       asp-action="Index"
+       class="intro-link">
+        DISCOVER OUR COLLECTION →
+    </a>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="featured-section">
+
+    <div class="featured-heading">
+        <div>
+            <p class="section-eyebrow">OUR SELECTION</p>
+            <h2>Featured Timepieces</h2>
+            <p>Discover the watches selected for you.</p>
+        </div>
+
+        <a asp-controller="Shop"
+           asp-action="Index"
+           class="view-all-link">
+            VIEW ALL WATCHES →
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="featured-grid">
+
+            @foreach (var product in Model)
+            {
+                <div class="featured-card">
+
+                    <a asp-controller="Shop"
+                       asp-action="Details"
+                       asp-route-id="@product.Id"
+                       class="featured-image-link">
+
+                        <img src="@product.ImageUrl"
+                             alt="@product.Name"
+                             class="featured-image" />
+
+                    </a>
+
+                    <div class="featured-info">
+
+                        <h3>@product.Name</h3>
+
+                        <p class="featured-price">
+                            Rs. @product.Price.ToString("N0")
+                        </p>
+
+                        <a asp-controller="Shop"
+                           asp-action="Details"
+                           asp-route-id="@product.Id"
+                           class="featured-button">
+                            VIEW DETAILS
+                        </a>
+
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="no-featured-products">
+            <h3>Our Collection Is Coming Soon</h3>
+            <p>Check back soon for our featured timepieces.</p>
+
+            <a asp-controller="Shop"
+               asp-action="Index"
+               class="hero-button">
+                EXPLORE SHOP
+            </a>
+        </div>
+    }
+
+    <div class="featured-bottom">
+        <a asp-controller="Shop"
+           asp-action="Index"
+           class="hero-button">
+            SHOP ALL WATCHES
+        </a>
+    </div>
+
+</section>
+
+<!-- PROMOTIONAL SECTION -->
+<section class="home-promo">
+    <div>
+        <p class="section-eyebrow">A TIMELESS GIFT</p>
+        <h2>Make Every Moment Special</h2>
+        <p>Find a watch worth remembering.</p>
+    </div>
+
+    <a asp-controller="Shop"
+       asp-action="Index"
+       class="promo-button">
+        SHOP NOW
+    </a>
+</section>

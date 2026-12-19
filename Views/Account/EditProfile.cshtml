@@ -1,0 +1,94 @@
+﻿@model HERWatchesProject.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="edit-profile-page container py-5">
+
+    <div class="edit-profile-heading">
+        <p class="edit-profile-subtitle">HER WATCHES</p>
+        <h1>Edit My Profile</h1>
+        <p>Keep your personal information up to date.</p>
+    </div>
+
+    <div class="edit-profile-card">
+
+        <div class="edit-profile-icon">
+            ♙
+        </div>
+
+        <h3>Personal Information</h3>
+
+        <p class="edit-profile-description">
+            Update your account details below.
+        </p>
+
+        <form asp-controller="Account"
+              asp-action="EditProfile"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="edit-profile-field">
+                <label asp-for="FullName" class="form-label"></label>
+
+                <input asp-for="FullName"
+                       class="form-control"
+                       placeholder="Enter your full name" />
+
+                <span asp-validation-for="FullName"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="edit-profile-field">
+                <label asp-for="Email" class="form-label"></label>
+
+                <input asp-for="Email"
+                       class="form-control"
+                       readonly />
+
+                <small class="edit-profile-note">
+                    Your registered email address cannot be changed here.
+                </small>
+            </div>
+
+            <div class="edit-profile-field">
+                <label asp-for="PhoneNumber" class="form-label"></label>
+
+                <input asp-for="PhoneNumber"
+                       class="form-control"
+                       placeholder="Enter your phone number" />
+
+                <span asp-validation-for="PhoneNumber"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="edit-profile-actions">
+
+                <button type="submit"
+                        class="btn edit-profile-save-btn">
+                    Save Changes
+                </button>
+
+                <a asp-controller="Account"
+                   asp-action="Profile"
+                   class="btn edit-profile-cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

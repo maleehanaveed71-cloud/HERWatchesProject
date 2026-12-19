@@ -1,0 +1,75 @@
+﻿@model HERWatchesProject.Models.Category
+
+@{
+    ViewData["Title"] = "Add Category";
+}
+
+<div class="container py-5 product-form-page">
+
+    <div class="product-form-heading mb-4">
+        <span class="admin-eyebrow">HER WATCHES ADMINISTRATION</span>
+        <h1>Add New Category</h1>
+        <p>Create a new collection for your watch store.</p>
+    </div>
+
+    <div class="product-form-card">
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <h5 class="product-form-section-title">
+                Category Information
+            </h5>
+
+            <div class="mb-4">
+                <label asp-for="Name" class="form-label">
+                    Category Name
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="e.g. Women's Watches" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Description" class="form-label">
+                    Description
+                </label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="5"
+                          placeholder="Describe this watch collection..."></textarea>
+
+                <span asp-validation-for="Description"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="product-form-buttons">
+
+                <button type="submit" class="btn product-save-btn">
+                    Save Category
+                </button>
+
+                <a asp-action="Index"
+                   class="btn product-cancel-btn">
+                    Back to Categories
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

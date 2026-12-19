@@ -1,0 +1,160 @@
+﻿
+@model HERWatchesProject.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Customer Details";
+
+    var orders = ViewBag.CustomerOrders as IEnumerable<HERWatchesProject.Models.Order>;
+}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Customer Details</h2>
+            <p class="text-muted">View customer information and purchase history.</p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Customers"
+           class="btn btn-outline-dark">
+            Back to Customers
+        </a>
+    </div>
+
+    <!-- CUSTOMER INFORMATION -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-dark text-white py-3">
+            <h5 class="mb-0" style="color: white;">Personal Information</h5>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <small class="text-muted">Full Name</small>
+                    <h6>@Model.FullName</h6>
+                </div>
+
+                <div class="col-md-6">
+                    <small class="text-muted">Email Address</small>
+                    <h6>@Model.Email</h6>
+                </div>
+
+                <div class="col-md-6">
+                    <small class="text-muted">Phone Number</small>
+                    <h6>
+                        @(string.IsNullOrWhiteSpace(Model.PhoneNumber)
+                            ? "Not provided"
+                            : Model.PhoneNumber)
+                    </h6>
+                </div>
+
+                <div class="col-md-6">
+                    <small class="text-muted">Account Status</small>
+                    <h6>
+                        @if (Model.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Deactivated</span>
+                        }
+                    </h6>
+                </div>
+
+                <div class="col-md-6">
+                    <small class="text-muted">Customer ID</small>
+                    <h6 class="text-break">@Model.Id</h6>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-dark text-white py-3">
+            <h5 class="mb-0" style="color: white;">Purchase History</h5>
+        </div>
+
+        <div class="card-body p-4">
+
+            <h6 class="mb-3">
+                Total Orders:
+                <span class="text-success">@ViewBag.TotalOrders</span>
+            </h6>
+
+            @if (orders != null && orders.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Order Number</th>
+                                <th>Order Date</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var order in orders)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong style="color: #b08d45;">
+                                            @order.OrderNumber
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @order.OrderDate.ToLocalTime().ToString("dd MMM yyyy")
+                                    </td>
+
+                                    <td>
+                                        Rs. @order.TotalAmount.ToString("N2")
+                                    </td>
+
+                                    <td>
+                                        @if (order.Status == "Delivered")
+                                        {
+                                            <span class="badge bg-success">Delivered</span>
+                                        }
+                                        else if (order.Status == "Cancelled")
+                                        {
+                                            <span class="badge bg-danger">Cancelled</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                @order.Status
+                                            </span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-4">
+                    <h6>No orders found.</h6>
+                    <p class="text-muted mb-0">
+                        This customer has not placed any orders yet.
+                    </p>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>
