@@ -1,0 +1,15 @@
+﻿
+bin/
+obj/
+.vs/
+.git/
+.gitignore
+.vscode/
+*.user
+*.suo
+*.log
+*.mdf
+*.ldf
+.env
+.env.*
+!*.env.example
