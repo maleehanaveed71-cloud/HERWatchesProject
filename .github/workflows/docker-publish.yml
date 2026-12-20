@@ -62,3 +62,98 @@ jobs:
           tags: |
             ghcr.io/maleehanaveed71-cloud/herwatchesproject:latest
             ghcr.io/maleehanaveed71-cloud/herwatchesproject:${{ github.sha }}
+
+  container-test:
+    name: Run Docker Container with SQL Server
+    runs-on: ubuntu-latest
+    needs: docker
+    if: github.event_name == 'push'
+
+    env:
+      MSSQL_SA_PASSWORD: ${{ secrets.MSSQL_SA_PASSWORD }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore and build project
+        run: |
+          dotnet restore HERWatchesProject.csproj
+          dotnet build HERWatchesProject.csproj --configuration Release
+
+      - name: Install EF Core command line tool
+        run: |
+          dotnet tool install --global dotnet-ef --version 10.0.16
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+
+      - name: Create Docker network and start SQL Server
+        run: |
+          docker network create her-network
+
+          docker run -d \
+            --name her-sql \
+            --network her-network \
+            -p 1433:1433 \
+            -e ACCEPT_EULA=Y \
+            -e MSSQL_SA_PASSWORD="$MSSQL_SA_PASSWORD" \
+            mcr.microsoft.com/mssql/server:2022-latest
+
+      - name: Apply EF Core migrations
+        env:
+          ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=HERWatchesDb;User Id=sa;Password=${{ secrets.MSSQL_SA_PASSWORD }};TrustServerCertificate=True;Encrypt=False"
+        run: |
+          for attempt in {1..30}; do
+            echo "Attempt $attempt: applying database migrations..."
+
+            if dotnet ef database update --project HERWatchesProject.csproj; then
+              echo "Database migrations applied successfully."
+              exit 0
+            fi
+
+            sleep 5
+          done
+
+          echo "Database migration failed."
+          docker logs her-sql
+          exit 1
+
+      - name: Download published HER Watches image
+        run: |
+          docker login ghcr.io \
+            -u "${{ github.actor }}" \
+            -p "${{ secrets.GITHUB_TOKEN }}"
+
+          docker pull ghcr.io/maleehanaveed71-cloud/herwatchesproject:${{ github.sha }}
+
+      - name: Run HER Watches container
+        run: |
+          docker run -d \
+            --name her-app \
+            --network her-network \
+            -p 8080:8080 \
+            -e "ConnectionStrings__DefaultConnection=Server=her-sql,1433;Database=HERWatchesDb;User Id=sa;Password=$MSSQL_SA_PASSWORD;TrustServerCertificate=True;Encrypt=False" \
+            ghcr.io/maleehanaveed71-cloud/herwatchesproject:${{ github.sha }}
+
+      - name: Check application response
+        run: |
+          for attempt in {1..30}; do
+            status=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/ || true)
+
+            echo "Application response: $status"
+
+            if [[ "$status" =~ ^[23][0-9][0-9]$ ]]; then
+              echo "HER Watches container is responding successfully."
+              exit 0
+            fi
+
+            sleep 5
+          done
+
+          echo "Application did not respond successfully."
+          docker logs her-app
+          exit 1
